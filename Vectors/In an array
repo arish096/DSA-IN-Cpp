@@ -1,0 +1,45 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    // Optimize standard I/O operations for performance
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    long long N, K, X, Y;
+    if (!(cin >> N >> K >> X >> Y)) return 0;
+
+    vector<long long> freq(1001, 0);
+    for (int i = 0; i < N; ++i) {
+        int val;
+        cin >> val;
+        if (val >= 1 && val <= 1000) {
+            freq[val]++;
+        }
+    }
+
+    long long total_pairs = 0;
+
+    // Iterate over all possible pairs of values (u, v) from 1 to 1000
+    for (int u = 1; u <= 1000; ++u) {
+        if (freq[u] == 0) continue;
+        for (int v = u; v <= 1000; ++v) {
+            if (freq[v] == 0) continue;
+
+            // Check the problem conditions
+            if ((u + v) % K == X && (1LL * u * v) % K == Y) {
+                if (u == v) {
+                    total_pairs += freq[u] * (freq[u] - 1) / 2;
+                } else {
+                    total_pairs += freq[u] * freq[v];
+                }
+            }
+        }
+    }
+
+    cout << total_pairs << "\n";
+
+    return 0;
+}
